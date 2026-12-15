@@ -1,0 +1,908 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b3f">
+<title>Worldwide Divine Tech | CBT Examination</title>
+
+<style>
+:root{
+ --navy:#101b3f;--blue:#2463eb;
+ --purple:#7048e8;--ink:#17213b;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;padding:12px;min-height:100vh;
+ font-family:Arial,sans-serif;color:var(--ink);
+ background:linear-gradient(135deg,#eaf1ff,#f8f7ff,#e9e2ff);
+}
+header{
+ position:relative;text-align:center;color:white;
+ padding:22px 12px;border-radius:17px;
+ background:linear-gradient(120deg,var(--navy),#263f85,var(--purple));
+ box-shadow:0 10px 25px #17255430;z-index:10;
+}
+header h1{font-size:clamp(20px,5vw,34px);margin:5px 35px}
+header p{margin:7px}
+button{
+ border:0;border-radius:9px;padding:11px 15px;margin:4px;
+ background:linear-gradient(120deg,var(--blue),var(--purple));
+ color:white;font-weight:bold;cursor:pointer;
+}
+button:hover{filter:brightness(.94)}
+button.secondary{background:#e8eefb;color:#20345f}
+button.danger{background:#b42318}
+button.success{background:#16803c}
+.hamburger{
+ position:absolute;left:10px;top:12px;
+ background:#ffffff25;border:1px solid #ffffff70;
+ font-size:24px;padding:7px 12px;
+}
+.menu{
+ position:absolute;z-index:100;top:65px;left:10px;
+ width:230px;padding:10px;background:var(--navy);
+ border:1px solid #7185c5;border-radius:10px;
+ box-shadow:0 8px 20px #0005;text-align:left;
+}
+.menu button{display:block;width:100%;text-align:left;background:transparent}
+.marquee{
+ overflow:hidden;white-space:nowrap;margin-top:12px;
+ padding:11px;background:#ffffff20;border-radius:8px;
+}
+.marquee span{
+ display:inline-block;padding-left:100%;
+ font-weight:bold;letter-spacing:2px;
+ animation:move 16s linear infinite;
+}
+@keyframes move{to{transform:translateX(-100%)}}
+.hidden{display:none!important}
+.container{
+ max-width:950px;margin:18px auto;padding:22px;
+ background:white;border-radius:15px;
+ box-shadow:0 8px 25px #17255418;
+}
+h2{text-align:center;color:var(--navy)}
+h3{color:var(--navy)}
+input{
+ width:100%;padding:12px;border:1px solid #cbd5e1;
+ border-radius:8px;margin:7px 0 14px;font-size:16px;
+}
+.notice{
+ padding:13px;background:#eff6ff;
+ border-left:4px solid var(--blue);
+ border-radius:7px;line-height:1.6;
+}
+.actions{text-align:center;margin:12px 0}
+.instructions{line-height:1.8}
+.camera-wrap{text-align:center;margin:15px}
+video{
+ width:190px;height:190px;object-fit:cover;
+ border-radius:50%;background:#e5e7eb;
+ border:5px solid #4777ed;
+}
+#photo{display:block;max-width:140px;margin:10px auto;border-radius:10px}
+.small{font-size:13px;color:#64748b}
+#timer{text-align:right;font-size:23px;font-weight:bold;color:green}
+#questionText{font-size:19px;font-weight:bold;margin:22px 0}
+.option{
+ display:block;padding:13px;background:#f1f5fb;
+ border:1px solid #e1e8f5;border-radius:8px;
+ margin:9px 0;cursor:pointer;
+}
+.option input{width:auto;margin:0 10px 0 0}
+.subject-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+ gap:10px;
+}
+.subject-grid button{width:100%;margin:0}
+.result-score{
+ text-align:center;background:#eff6ff;
+ padding:20px;border-radius:12px;margin:15px 0;
+}
+.result-score h1{font-size:42px;color:#16803c;margin:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid #dbe3ef;padding:9px;text-align:left}
+th{background:#eaf0ff}
+.table-wrap{overflow-x:auto}
+
+/* CALCULATOR */
+.calculator{
+ max-width:350px;margin:18px auto;
+ padding:15px;background:#edf2ff;
+ border:1px solid #ccd8f2;border-radius:14px;
+}
+#calcDisplay{
+ width:100%;min-height:52px;background:white;
+ padding:13px;border:1px solid #cbd5e1;
+ border-radius:8px;text-align:right;
+ font-size:23px;font-weight:bold;
+ overflow-wrap:anywhere;margin-bottom:10px;
+}
+.calc-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:6px;
+}
+.calc-grid button{margin:0;min-height:48px;font-size:17px}
+.calc-grid .calc-clear{background:#b42318}
+.calc-grid .calc-equal{background:#16803c}
+
+footer{text-align:center;padding:16px;font-size:13px;color:#52617c}
+
+@media(max-width:600px){
+ body{padding:8px}
+ .container{padding:15px}
+ header{padding:20px 5px}
+ header h1{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){
+ .marquee span{animation:none;padding-left:0}
+}
+@media print{
+ header,footer,.no-print{display:none!important}
+ body{background:white}
+ .container{box-shadow:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<button class="hamburger" onclick="toggleMenu()" aria-label="Navigation menu">☰</button>
+<h1>WORLDWIDE DIVINE TECH</h1>
+<p>Computer-Based Test Examination Portal</p>
+<p>Smart Learning • Digital Assessment • Academic Excellence</p>
+
+<div class="marquee">
+<span>WORLDWIDE DIVINE TECH | CBT EXAMINATION ★ WORLDWIDE DIVINE TECH | CBT EXAMINATION</span>
+</div>
+
+<nav id="mainMenu" class="menu hidden">
+<button onclick="showPage('loginPage');closeMenu()">🏠 Candidate Home</button>
+<button onclick="showPage('instructionsPage');closeMenu()">📋 Instructions</button>
+<button onclick="showPage('adminLogin');closeMenu()">🔐 Administrator Login</button>
+<button onclick="closeMenu()">✖ Close Menu</button>
+</nav>
+</header>
+
+<!-- CANDIDATE REGISTRATION -->
+<section class="container" id="loginPage">
+<h2>Candidate Registration</h2>
+<p class="notice">Welcome to Worldwide Divine Tech CBT Examination. Enter your details to continue.</p>
+
+<label>Candidate Full Name</label>
+<input id="candidateName" type="text" placeholder="Enter your full name">
+
+<label>Registration Number</label>
+<input id="regNo" type="text" placeholder="Enter registration number">
+
+<div class="actions">
+<button onclick="candidateLogin()">Register and Continue</button>
+</div>
+</section>
+
+<!-- INSTRUCTIONS AND CAMERA -->
+<section class="container hidden" id="instructionsPage">
+<h2>Examination Instructions</h2>
+
+<p class="notice">Welcome to Worldwide Divine Tech. Read all instructions carefully before starting.</p>
+
+<ol class="instructions">
+<li>Ensure you are ready before beginning.</li>
+<li>Do not switch tabs or leave the examination screen.</li>
+<li>Do not communicate with other candidates.</li>
+<li>Select one answer for each question.</li>
+<li>Use Previous and Next to navigate.</li>
+<li>Submit your selected subject when finished.</li>
+<li>Your subject will submit automatically when time expires.</li>
+</ol>
+
+<div class="actions">
+<button onclick="speakInstructions()">🔊 Read Instructions</button>
+<button class="secondary" onclick="stopSpeech()">Stop Voice</button>
+</div>
+
+<h3 style="text-align:center">Candidate Camera Verification</h3>
+
+<div class="camera-wrap">
+<video id="video" autoplay muted playsinline></video>
+<p id="cameraStatus" class="small">Camera not connected.</p>
+
+<button onclick="requestCamera()">📷 Allow Camera</button>
+<button class="secondary" onclick="switchCamera()">🔄 Switch Camera</button>
+<button class="secondary" onclick="capturePhoto()">📸 Capture Photo</button>
+<button class="danger" onclick="stopCamera()">Stop Camera</button>
+
+<canvas id="canvas" class="hidden"></canvas>
+<img id="photo" alt="Candidate photograph">
+</div>
+
+<h3 style="text-align:center">Select Examination Subject</h3>
+<div id="subjectButtons" class="subject-grid"></div>
+</section>
+
+<!-- EXAMINATION -->
+<section class="container hidden" id="quizPage">
+<div id="timer">05:00</div>
+<h2 id="subjectTitle"></h2>
+<p id="progress" class="small"></p>
+<div id="questionText"></div>
+<div id="options"></div>
+
+<div class="actions no-print">
+<button class="secondary" onclick="previousQuestion()">Previous</button>
+<button onclick="nextQuestion()">Next</button>
+<button class="secondary" onclick="toggleCalculator()">🧮 Calculator</button>
+<button class="danger" onclick="submitExam(false)">SUBMIT SELECTED SUBJECT</button>
+</div>
+
+<!-- SIMPLE CALCULATOR -->
+<div id="calculator" class="calculator hidden no-print">
+<h3 style="text-align:center">Simple Calculator</h3>
+<div id="calcDisplay">0</div>
+
+<div class="calc-grid">
+<button onclick="calcKey('7')">7</button>
+<button onclick="calcKey('8')">8</button>
+<button onclick="calcKey('9')">9</button>
+<button onclick="calcKey('/')" class="secondary">÷</button>
+
+<button onclick="calcKey('4')">4</button>
+<button onclick="calcKey('5')">5</button>
+<button onclick="calcKey('6')">6</button>
+<button onclick="calcKey('*')" class="secondary">×</button>
+
+<button onclick="calcKey('1')">1</button>
+<button onclick="calcKey('2')">2</button>
+<button onclick="calcKey('3')">3</button>
+<button onclick="calcKey('-')" class="secondary">−</button>
+
+<button onclick="calcKey('0')">0</button>
+<button onclick="calcKey('.')">.</button>
+<button onclick="calculate()" class="calc-equal">=</button>
+<button onclick="calcKey('+')" class="secondary">+</button>
+
+<button onclick="clearCalc()" class="calc-clear">AC</button>
+<button onclick="backspaceCalc()" class="secondary">⌫</button>
+<button onclick="calcKey('(')" class="secondary">(</button>
+<button onclick="calcKey(')')" class="secondary">)</button>
+</div>
+
+<div class="actions">
+<button class="secondary" onclick="toggleCalculator()">Close Calculator</button>
+</div>
+</div>
+</section>
+
+<!-- RESULTS -->
+<section class="container hidden" id="resultPage">
+<h2>Examination Result</h2>
+<div id="candidateResult"></div>
+<div id="scoreResult"></div>
+
+<div class="actions no-print">
+<button onclick="window.print()">🖨 Print Score Slip</button>
+<button class="success" onclick="chooseAnotherSubject()">Choose Another Subject</button>
+<button class="secondary" onclick="location.reload()">Finish Examination</button>
+</div>
+</section>
+
+<!-- ADMIN LOGIN -->
+<section class="container hidden" id="adminLogin">
+<h2>Administrator Login</h2>
+<p class="notice">Authorized administrator access only.</p>
+<label>Administrator Password</label>
+<input id="adminPassword" type="password" placeholder="Enter administrator password">
+<div class="actions">
+<button onclick="adminLogin()">Login</button>
+</div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section class="container hidden" id="adminPanel">
+<h2>Administrator Dashboard</h2>
+
+<div class="notice">
+<strong>Worldwide Divine Tech Candidate Database</strong>
+<p>Total examination records: <strong id="recordCount">0</strong></p>
+</div>
+
+<div class="actions no-print">
+<button onclick="loadRecords()">Refresh Database</button>
+<button onclick="exportCSV()">Export CSV</button>
+<button class="secondary" onclick="window.print()">Print Records</button>
+<button class="danger" onclick="adminLogout()">Logout</button>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Candidate</th><th>Registration</th><th>Subject</th>
+<th>Score</th><th>Percentage</th><th>Date</th><th>Status</th>
+</tr>
+</thead>
+<tbody id="recordsTable"></tbody>
+</table>
+</div>
+
+<div class="actions no-print">
+<button class="danger" onclick="clearDatabase()">Clear All Records</button>
+</div>
+<p class="small">Database records are saved in this browser's local storage.</p>
+</section>
+
+<footer>
+© <span id="year"></span> Worldwide Divine Tech. All rights reserved.
+</footer>
+
+<script>
+"use strict";
+
+/* CONFIGURATION */
+const ADMIN_PASSWORD="DivineT";
+const DB_KEY="wdt_cbt_candidates_v3";
+const EXAM_DURATION=300;
+
+const subjects=["English","Physics","Chemistry","Biology","Mathematics"];
+
+const questions={
+
+English:[
+{q:"What is the synonym of happy?",o:["Sad","Joyful","Angry","Tired"],a:1},
+{q:"What is an antonym of difficult?",o:["Easy","Hard","Tough","Challenging"],a:0},
+{q:"Which is a noun?",o:["Run","Beautiful","Teacher","Quickly"],a:2},
+{q:"What is the plural of child?",o:["Childs","Children","Childes","Childrens"],a:1},
+{q:"Choose the correct spelling.",o:["Accomodation","Accommodation","Acommodation","Acomodation"],a:1}
+],
+
+Physics:[
+{q:"What is the SI unit of force?",o:["Newton","Joule","Watt","Pascal"],a:0},
+{q:"Which law describes equal and opposite reaction?",o:["First Law","Second Law","Third Law","Fourth Law"],a:2},
+{q:"What is the approximate acceleration due to gravity?",o:["9.8 m/s²","5 m/s²","15 m/s²","1.6 m/s²"],a:0},
+{q:"Which is a scalar quantity?",o:["Velocity","Force","Mass","Acceleration"],a:2},
+{q:"What does a transformer change?",o:["AC voltage","Mass","Temperature","Speed"],a:0}
+],
+
+Chemistry:[
+{q:"What is the formula for water?",o:["H₂O","CO₂","O₂","H₂O₂"],a:0},
+{q:"Which element has atomic number 6?",o:["Oxygen","Carbon","Nitrogen","Hydrogen"],a:1},
+{q:"What is the approximate pH of pure water?",o:["7","0","14","10"],a:0},
+{q:"What speeds up a chemical reaction?",o:["Catalyst","Reactant","Solvent","Product"],a:0},
+{q:"Which gas is produced when many acids react with metals?",o:["Oxygen","Hydrogen","Carbon dioxide","Nitrogen"],a:1}
+],
+
+Biology:[
+{q:"Which organelle is the powerhouse of the cell?",o:["Nucleus","Ribosome","Mitochondrion","Golgi apparatus"],a:2},
+{q:"What is the basic unit of life?",o:["Tissue","Organ","Cell","Organism"],a:2},
+{q:"Which process do green plants use to make food?",o:["Respiration","Photosynthesis","Fermentation","Digestion"],a:1},
+{q:"What is the main function of haemoglobin?",o:["Transport oxygen","Fight infections","Clot blood","Regulate temperature"],a:0},
+{q:"Which plant part is mainly responsible for photosynthesis?",o:["Roots","Stem","Leaves","Flowers"],a:2}
+],
+
+Mathematics:[
+{q:"What is π to two decimal places?",o:["3.12","3.14","3.16","3.18"],a:1},
+{q:"Find the area of a rectangle 5 cm by 3 cm.",o:["15 cm²","8 cm²","20 cm²","10 cm²"],a:0},
+{q:"What is the square root of 144?",o:["10","11","12","13"],a:2},
+{q:"If x + 5 = 12, find x.",o:["5","7","8","12"],a:1},
+{q:"What is 25% of 200?",o:["30","50","75","100"],a:1}
+]
+};
+
+/* GLOBAL VARIABLES */
+const $=id=>document.getElementById(id);
+
+let candidate={};
+let currentSubject="";
+let currentQuestion=0;
+let answers={};
+let timeLeft=EXAM_DURATION;
+let timerId=null;
+let submitted=false;
+let stream=null;
+let cameraFacing="user";
+let candidatePhoto="";
+let calcExpression="";
+
+/* NAVIGATION */
+function showPage(id){
+[
+"loginPage","instructionsPage","quizPage",
+"resultPage","adminLogin","adminPanel"
+].forEach(page=>$(page).classList.add("hidden"));
+
+$(id).classList.remove("hidden");
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function toggleMenu(){$("mainMenu").classList.toggle("hidden")}
+function closeMenu(){$("mainMenu").classList.add("hidden")}
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape")closeMenu();
+});
+$("year").textContent=new Date().getFullYear();
+
+/* VOICE */
+function speak(text){
+if(!("speechSynthesis" in window)){
+alert("Voice reading is not supported by this browser.");
+return;
+}
+speechSynthesis.cancel();
+const u=new SpeechSynthesisUtterance(text);
+u.lang="en-NG";
+u.rate=.9;
+speechSynthesis.speak(u);
+}
+function speakInstructions(){
+speak("Welcome to Worldwide Divine Tech. Read every question carefully. Select one answer. Do not leave your examination screen. Submit your subject when you finish.");
+}
+function stopSpeech(){
+if("speechSynthesis" in window)speechSynthesis.cancel();
+}
+
+/* CANDIDATE LOGIN */
+function candidateLogin(){
+const name=$("candidateName").value.trim();
+const reg=$("regNo").value.trim();
+
+if(!name||!reg){
+alert("Please enter your full name and registration number.");
+return;
+}
+
+candidate={name,reg};
+candidatePhoto="";
+$("photo").removeAttribute("src");
+
+answers={};
+subjects.forEach(s=>{
+answers[s]=Array(questions[s].length).fill(null);
+});
+
+showPage("instructionsPage");
+speak("Welcome "+name+". Please read the examination instructions.");
+}
+
+/* CAMERA COMPATIBILITY */
+function cameraMessage(error){
+if(error.name==="NotAllowedError"||error.name==="PermissionDeniedError")
+return "Camera permission denied. Allow camera access in your browser settings.";
+if(error.name==="NotFoundError"||error.name==="DevicesNotFoundError")
+return "No camera was detected on this device.";
+if(error.name==="NotReadableError"||error.name==="TrackStartError")
+return "Camera is being used by another application. Close other camera apps.";
+if(error.name==="SecurityError")
+return "Camera blocked by browser security. Use localhost or HTTPS.";
+if(error.name==="OverconstrainedError")
+return "Camera settings are not supported. Try the default camera.";
+return error.message||"Unable to access camera. Check browser permissions.";
+}
+
+async function requestCamera(){
+const video=$("video");
+const status=$("cameraStatus");
+
+if(!navigator.mediaDevices||
+typeof navigator.mediaDevices.getUserMedia!=="function"){
+status.textContent="Camera API unavailable. Use an updated browser through localhost or HTTPS.";
+alert(
+"Camera API unavailable.\n\n"+
+"Try Chrome, Edge, Firefox or Safari using localhost or HTTPS. "+
+"Check that your browser supports camera access."
+);
+return;
+}
+
+try{
+stopCamera();
+status.textContent="Requesting camera permission...";
+
+/* Basic request for broad device compatibility */
+try{
+stream=await navigator.mediaDevices.getUserMedia({
+video:true,audio:false
+});
+}catch(firstError){
+if(firstError.name==="OverconstrainedError"||
+firstError.name==="ConstraintNotSatisfiedError"){
+stream=await navigator.mediaDevices.getUserMedia({
+video:{facingMode:{ideal:cameraFacing}},audio:false
+});
+}else{
+throw firstError;
+}
+}
+
+video.srcObject=stream;
+video.muted=true;
+video.playsInline=true;
+await video.play();
+
+status.textContent="Camera connected successfully.";
+
+stream.getVideoTracks()[0].addEventListener("ended",()=>{
+status.textContent="Camera disconnected.";
+});
+}catch(error){
+stream=null;
+status.textContent=cameraMessage(error);
+alert("WORLDWIDE DIVINE TECH CAMERA ERROR\n\n"+cameraMessage(error));
+}
+}
+
+async function switchCamera(){
+if(!navigator.mediaDevices?.getUserMedia){
+alert("Camera API is not available in this browser.");
+return;
+}
+
+cameraFacing=cameraFacing==="user"?"environment":"user";
+
+try{
+stopCamera();
+stream=await navigator.mediaDevices.getUserMedia({
+audio:false,
+video:{facingMode:{ideal:cameraFacing}}
+});
+$("video").srcObject=stream;
+await $("video").play();
+$("cameraStatus").textContent="Camera switched successfully.";
+}catch(error){
+$("cameraStatus").textContent=cameraMessage(error);
+alert(cameraMessage(error));
+}
+}
+
+function stopCamera(){
+if(stream){
+stream.getTracks().forEach(t=>t.stop());
+stream=null;
+}
+const video=$("video");
+if(video){
+video.pause();
+video.srcObject=null;
+}
+if($("cameraStatus"))$("cameraStatus").textContent="Camera stopped.";
+}
+
+function capturePhoto(){
+const video=$("video");
+if(!stream||!video.videoWidth){
+alert("Allow camera access and wait for the video preview.");
+return;
+}
+const canvas=$("canvas");
+const scale=Math.min(1,480/video.videoWidth);
+canvas.width=Math.round(video.videoWidth*scale);
+canvas.height=Math.round(video.videoHeight*scale);
+canvas.getContext("2d").drawImage(video,0,0,canvas.width,canvas.height);
+candidatePhoto=canvas.toDataURL("image/jpeg",.65);
+$("photo").src=candidatePhoto;
+$("cameraStatus").textContent="Candidate photo captured.";
+}
+
+/* SUBJECT BUTTONS */
+subjects.forEach(subject=>{
+const b=document.createElement("button");
+b.textContent="Start "+subject;
+b.onclick=()=>startQuiz(subject);
+$("subjectButtons").appendChild(b);
+});
+
+/* EXAMINATION */
+function startQuiz(subject){
+currentSubject=subject;
+currentQuestion=0;
+submitted=false;
+timeLeft=EXAM_DURATION;
+
+if(!answers[subject]){
+answers[subject]=Array(questions[subject].length).fill(null);
+}
+
+calcExpression="";
+updateCalcDisplay();
+
+$("calculator").classList.add("hidden");
+showPage("quizPage");
+renderQuestion();
+
+clearInterval(timerId);
+updateTimer();
+
+timerId=setInterval(()=>{
+timeLeft--;
+updateTimer();
+if(timeLeft<=0)submitExam(true);
+},1000);
+}
+
+function updateTimer(){
+const m=Math.floor(timeLeft/60).toString().padStart(2,"0");
+const s=(timeLeft%60).toString().padStart(2,"0");
+$("timer").textContent=m+":"+s;
+$("timer").style.color=timeLeft<=60?"red":"green";
+}
+
+function renderQuestion(){
+const list=questions[currentSubject];
+const q=list[currentQuestion];
+
+$("subjectTitle").textContent=currentSubject+" Examination";
+$("progress").textContent="Question "+(currentQuestion+1)+" of "+list.length;
+$("questionText").textContent=q.q;
+$("options").innerHTML="";
+
+q.o.forEach((option,index)=>{
+const label=document.createElement("label");
+label.className="option";
+
+const radio=document.createElement("input");
+radio.type="radio";
+radio.name="answer";
+radio.value=index;
+radio.checked=answers[currentSubject][currentQuestion]===index;
+radio.onchange=()=>answers[currentSubject][currentQuestion]=index;
+
+label.appendChild(radio);
+label.appendChild(document.createTextNode(option));
+$("options").appendChild(label);
+});
+}
+
+function previousQuestion(){
+if(currentQuestion>0){
+currentQuestion--;
+renderQuestion();
+}
+}
+
+function nextQuestion(){
+if(currentQuestion<questions[currentSubject].length-1){
+currentQuestion++;
+renderQuestion();
+}else{
+alert("You have reached the last question. Submit your subject when ready.");
+}
+}
+
+/* CALCULATOR */
+function toggleCalculator(){
+$("calculator").classList.toggle("hidden");
+}
+
+function updateCalcDisplay(){
+$("calcDisplay").textContent=calcExpression||"0";
+}
+
+function calcKey(value){
+if(calcExpression.length>=45)return;
+calcExpression+=value;
+updateCalcDisplay();
+}
+
+function clearCalc(){
+calcExpression="";
+updateCalcDisplay();
+}
+
+function backspaceCalc(){
+calcExpression=calcExpression.slice(0,-1);
+updateCalcDisplay();
+}
+
+function calculate(){
+if(!calcExpression)return;
+
+try{
+if(!/^[0-9+\-*/().\s]+$/.test(calcExpression)){
+throw new Error("Invalid calculation");
+}
+const result=Function('"use strict";return ('+calcExpression+')')();
+
+if(!Number.isFinite(result))throw new Error("Invalid result");
+
+calcExpression=String(Number(result.toFixed(10)));
+updateCalcDisplay();
+}catch(error){
+$("calcDisplay").textContent="Error";
+calcExpression="";
+}
+}
+
+/* DATABASE */
+function getDatabase(){
+try{
+return JSON.parse(localStorage.getItem(DB_KEY)||"[]");
+}catch(error){
+return [];
+}
+}
+
+function saveRecord(record){
+const db=getDatabase();
+
+const index=db.findIndex(item=>
+item.reg.toLowerCase()===record.reg.toLowerCase()&&
+item.subject===record.subject
+);
+
+if(index>=0)db[index]=record;
+else db.push(record);
+
+try{
+localStorage.setItem(DB_KEY,JSON.stringify(db));
+return true;
+}catch(error){
+alert("Browser storage is full. Export or remove old records.");
+return false;
+}
+}
+
+/* AUTOMATIC MARKING */
+function submitExam(automatic){
+if(submitted)return;
+
+if(!automatic&&
+!confirm("Are you sure you want to submit "+currentSubject+"?")){
+return;
+}
+
+submitted=true;
+clearInterval(timerId);
+stopCamera();
+
+const list=questions[currentSubject];
+let correct=0;
+let wrong=0;
+let unanswered=0;
+
+list.forEach((q,i)=>{
+const selected=answers[currentSubject][i];
+
+if(selected===null||selected===undefined){
+unanswered++;
+}else if(selected===q.a){
+correct++;
+}else{
+wrong++;
+}
+});
+
+const total=list.length;
+const percentage=Math.round((correct/total)*100);
+
+const record={
+name:candidate.name,
+reg:candidate.reg,
+subject:currentSubject,
+score:correct,
+total:total,
+correct:correct,
+wrong:wrong,
+unanswered:unanswered,
+percentage:percentage,
+date:new Date().toLocaleString(),
+status:automatic?"Auto-submitted":"Submitted"
+};
+
+saveRecord(record);
+
+$("candidateResult").textContent=
+"Candidate: "+record.name+
+" | Registration Number: "+record.reg+
+" | Subject: "+record.subject;
+
+$("scoreResult").innerHTML=`
+<div class="result-score">
+<p>WORLDWIDE DIVINE TECH</p>
+<h3>OFFICIAL EXAMINATION RESULT</h3>
+<h1>${correct}/${total}</h1>
+<h2>${percentage}%</h2>
+<p><strong>Correct answers:</strong> ${correct}</p>
+<p><strong>Wrong answers:</strong> ${wrong}</p>
+<p><strong>Unanswered:</strong> ${unanswered}</p>
+<p><strong>Examination status:</strong> ${record.status}</p>
+<p><strong>Marking method:</strong> Automatic answer-key marking</p>
+<p><strong>Date:</strong> ${record.date}</p>
+</div>`;
+
+showPage("resultPage");
+}
+
+function chooseAnotherSubject(){
+showPage("instructionsPage");
+}
+
+/* ADMINISTRATOR */
+function adminLogin(){
+if($("adminPassword").value!==ADMIN_PASSWORD){
+alert("Incorrect administrator password.");
+$("adminPassword").value="";
+return;
+}
+$("adminPassword").value="";
+showPage("adminPanel");
+loadRecords();
+}
+
+function adminLogout(){
+showPage("loginPage");
+}
+
+function loadRecords(){
+const db=getDatabase();
+$("recordCount").textContent=db.length;
+const tbody=$("recordsTable");
+tbody.innerHTML="";
+
+db.forEach(record=>{
+const tr=document.createElement("tr");
+
+[
+record.name,record.reg,record.subject,
+record.score+"/"+record.total,
+record.percentage+"%",
+record.date,record.status
+].forEach(value=>{
+const td=document.createElement("td");
+td.textContent=value??"";
+tr.appendChild(td);
+});
+
+tbody.appendChild(tr);
+});
+}
+
+function exportCSV(){
+const db=getDatabase();
+if(!db.length){
+alert("No examination records are available.");
+return;
+}
+
+const fields=[
+"name","reg","subject","score","total",
+"correct","wrong","unanswered",
+"percentage","date","status"
+];
+
+const quote=value=>
+'"'+String(value??"").replace(/"/g,'""')+'"';
+
+const csv=[
+fields.join(","),
+...db.map(record=>
+fields.map(field=>quote(record[field])).join(",")
+)
+].join("\r\n");
+
+const blob=new Blob(["\uFEFF"+csv],{
+type:"text/csv;charset=utf-8"
+});
+
+const url=URL.createObjectURL(blob);
+const link=document.createElement("a");
+link.href=url;
+link.download="Worldwide_Divine_Tech_CBT_Records.csv";
+link.click();
+URL.revokeObjectURL(url);
+}
+
+function clearDatabase(){
+if(!confirm("Delete all candidate records from this browser? Export a backup first."))return;
+localStorage.removeItem(DB_KEY);
+loadRecords();
+alert("Candidate records cleared.");
+}
+
+/* INITIALIZATION */
+showPage("loginPage");
+</script>
+
+</body>
+</html>
